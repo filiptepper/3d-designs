@@ -7,12 +7,13 @@ This repository contains parametric 3D models designed using **[build123d](https
 ## Included Models
 
 ### 1. Darkglass Anagram Cover v2
-* **Script:** [`darkglass-anagram-cover-v2.py`](file:///home/filiptepper/Code/3d-designs/darkglass-anagram-cover-v2.py)
-* **Description**: A precise, protective cover/shell custom-built for the Darkglass Anagram device. It features:
-  * Openings/cutouts for a screen and two rows of knobs/buttons (6 in the top row, 3 in the bottom row).
-  * Embossed divider lines and arrow-shaped indicator markings on the face.
-  * Side and front cutouts for port access and venting.
-  * Filleted edges and corner radii matching the physical device.
+* **Cover Script:** [`darkglass-anagram-cover-v2.py`](darkglass-anagram-cover-v2.py)
+* **Frame Script:** [`darkglass-anagram-plexiglass-frame.py`](darkglass-anagram-plexiglass-frame.py)
+* **Assembly Preview (OCP CAD Viewer only, no STL):** [`darkglass-anagram-cover-assembly.py`](darkglass-anagram-cover-assembly.py)
+* **Assembly & Mounting Guide:** [docs/darkglass-anagram-cover.md](docs/darkglass-anagram-cover.md)
+* **Description**: A precise, protective cover/shell custom-built for the Darkglass Anagram device with a magnet-mounted $2.0\,\text{mm}$ plexiglass screen protector.
+
+![Darkglass Anagram Cover Assembly](prints/darkglass-anagram-cover-assembly.png)
 
 ---
 

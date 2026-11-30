@@ -10,7 +10,7 @@ device_h = 46.0
 
 # Printing parameters
 clearance = 0.5  # Extra space around the device
-wall = 0.5       # Thickness of the cover walls
+wall = 1.5       # Thickness of the cover walls
 r = 7.0          # Corner radius
 
 # Inner dimensions (the void)
@@ -58,14 +58,22 @@ with BuildPart() as cover:
         fillet(screen_cutout.vertices(), radius=1.0)
     extrude(amount=-wall, mode=Mode.SUBTRACT)
 
+    # 4b. Add two 5mm magnet holes on the sides of the screen (mid-screen, mid-frame)
+    magnet_dia = 5.0
+    magnet_x = (hole_w / 2 + inner_w / 2) / 2
+    with BuildSketch(cover.faces().sort_by(Axis.Z)[-1]) as magnet_holes:
+        with Locations([(-magnet_x, hole_y_offset), (magnet_x, hole_y_offset)]):
+            Circle(radius=magnet_dia / 2)
+    extrude(amount=-wall, mode=Mode.SUBTRACT)
+
     # 5. Add 6 circular holes for knobs/buttons
-    # Diameter 17mm, 34mm from left/right inner edges, 15mm from top inner edge
+    # Diameter 17mm, 34mm from left/right inner edges, 14.75mm from top inner edge (+0.25mm up)
     hole_dia = 17.0
     # X range: from 34mm from left to 34mm from right
     x_first = -inner_w / 2 + 34
     x_last = inner_w / 2 - 34
-    # Y position: 15mm from the top (back) inner edge
-    y_knobs = inner_l / 2 - 15
+    # Y position: 15mm from the top (back) inner edge, shifted +0.25mm up for centering
+    y_knobs = inner_l / 2 - 15 + 0.25
     
     # Generate 6 equally spaced locations along the X axis
     knob_locs = [
@@ -153,10 +161,14 @@ with BuildPart() as cover:
         fillet(back_cutout_sketch.vertices().sort_by(Axis.Y)[-2:], radius=fillet_r)
     extrude(amount=10.0, both=True, mode=Mode.SUBTRACT)
 
-# Display the result in the OCP Viewer
-show(cover)
+if __name__ == "__main__":
+    # Display the result in the OCP Viewer
+    try:
+        show(cover)
+    except Exception:
+        pass
 
-# Export the part to STL for 3D printing
-builds_dir = Path(__file__).resolve().parent / "builds"
-builds_dir.mkdir(parents=True, exist_ok=True)
-export_stl(cover.part, str(builds_dir / "darkglass-anagram-cover-v2.stl"))
+    # Export the part to STL for 3D printing
+    builds_dir = Path(__file__).resolve().parent / "builds"
+    builds_dir.mkdir(parents=True, exist_ok=True)
+    export_stl(cover.part, str(builds_dir / "darkglass-anagram-cover-v2.stl"))
