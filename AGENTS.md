@@ -7,6 +7,7 @@ Parametric 3D models in **build123d** (Python, millimeters) targeting a **Bambu 
 - **Python**: Run scripts with `.venv/bin/python` (`build123d==0.13.0`, `ocp-vscode`, `vtk==9.6.2` in `requirements.txt`).
 - **Exports**: Write generated `.stl` and `.3mf` files to `builds/` (`Path(__file__).resolve().parent / "builds"`, `mkdir(parents=True, exist_ok=True)`), never the repo root. `builds/*`, `profiles/*`, and `*.stl` are gitignored.
 - **OCP CAD Viewer**: Render models with `ocp_vscode.show(...)` wrapped in `try ... except Exception:` so scripts succeed headless when the viewer is closed.
+- **Screenshots**: Follow [`docs/screenshot-guide.md`](docs/screenshot-guide.md) for `prints/*.png` renders (transparent RGBA background, common colour theme, `ocp_vscode.save_screenshot(..., port=3939)` with VTK B-rep fallback).
 - **New variants**: When modifying an existing part into a new variant or dimension, save to a new script/output filename unless asked to overwrite.
 
 ## Bambu Studio Profiles & Slicing

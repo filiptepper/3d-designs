@@ -1,5 +1,6 @@
 # created by virtualenv automatically
 .venv
+.DS_Store
 *.stl
 __pycache__/
 builds/*

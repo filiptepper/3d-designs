@@ -178,7 +178,7 @@ def build_frame(mode: str = FRAME_MODE) -> BuildPart:
 
 
 if __name__ == "__main__":
-    builds_dir = Path(__file__).resolve().parent / "builds"
+    builds_dir = Path(__file__).resolve().parent.parent / "builds"
     builds_dir.mkdir(parents=True, exist_ok=True)
     out_path = builds_dir / f"darkglass_anagram_plexiglass_frame_{FRAME_MODE}.stl"
 

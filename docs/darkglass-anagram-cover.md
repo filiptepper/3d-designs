@@ -6,9 +6,9 @@ Protective 3D-printed cover with a magnet-mounted $2.0\,\text{mm}$ plexiglass sc
 
 ## Files
 
-* **Cover:** [`darkglass-anagram-cover-v2.py`](../darkglass-anagram-cover-v2.py)
-* **Plexiglass Frame:** [`darkglass-anagram-plexiglass-frame.py`](../darkglass-anagram-plexiglass-frame.py)
-* **Assembly Preview (OCP CAD Viewer only, no STL):** [`darkglass-anagram-cover-assembly.py`](../darkglass-anagram-cover-assembly.py)
+* **Cover:** [`darkglass-anagram-cover-v2.py`](../darkglass-anagram-cover/darkglass-anagram-cover-v2.py)
+* **Plexiglass Frame:** [`darkglass-anagram-plexiglass-frame.py`](../darkglass-anagram-cover/darkglass-anagram-plexiglass-frame.py)
+* **Assembly Preview (OCP CAD Viewer only, no STL):** [`darkglass-anagram-cover-assembly.py`](../darkglass-anagram-cover/darkglass-anagram-cover-assembly.py)
 
 ## Cover Features
 

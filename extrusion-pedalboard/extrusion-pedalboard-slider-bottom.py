@@ -2,13 +2,16 @@
 
 from pathlib import Path
 from build123d import (
+    Axis,
     BuildLine,
     BuildPart,
     BuildSketch,
     Plane,
     Polyline,
+    RectangleRounded,
     export_stl,
     extrude,
+    fillet,
     make_face,
 )
 
@@ -21,16 +24,15 @@ HEAD_H = 2.50            # 2.50 mm head height
 
 # Plate dimensions (mm)
 PLATE_W = 27.0           # 27.00 mm wide (original: 17.00 mm)
-PLATE_HALF_W = PLATE_W / 2.0
-PLATE_T = 5.00           # 5.00 mm plate thickness
+PLATE_T = 3.00
+PLATE_CORNER_R = 2.0     # rounded corner radius (mm)
+PLATE_EDGE_R = 0.0       # rounded plate surface edge radius (mm)
 LENGTH = 50.0            # 50.00 mm extrusion length (original: ~11.45 mm)
 
 
 def build_slider() -> BuildPart:
-    """Build the 2020 T-slot 6 Type B slider with a 27mm x 50mm plate."""
-    profile_pts = [
-        (-PLATE_HALF_W, 0.0),
-        (-PLATE_HALF_W, PLATE_T),
+    """Build the 2020 T-slot 6 Type B slider with a 27mm x 50mm rounded plate."""
+    tongue_pts = [
         (-NECK_HALF_W, PLATE_T),
         (-NECK_HALF_W, PLATE_T + NECK_H),
         (-HEAD_HALF_W, PLATE_T + NECK_H),
@@ -39,22 +41,27 @@ def build_slider() -> BuildPart:
         (HEAD_HALF_W, PLATE_T + NECK_H),
         (NECK_HALF_W, PLATE_T + NECK_H),
         (NECK_HALF_W, PLATE_T),
-        (PLATE_HALF_W, PLATE_T),
-        (PLATE_HALF_W, 0.0),
-        (-PLATE_HALF_W, 0.0),
+        (-NECK_HALF_W, PLATE_T),
     ]
 
     with BuildPart() as part:
+        with BuildSketch():
+            RectangleRounded(PLATE_W, LENGTH, PLATE_CORNER_R)
+        extrude(amount=PLATE_T)
+        bottom_face = part.faces().sort_by(Axis.Z)[0]
+        if PLATE_EDGE_R > 0:
+            fillet(bottom_face.edges(), radius=PLATE_EDGE_R)
+
         with BuildSketch(Plane.XZ):
             with BuildLine():
-                Polyline(*profile_pts)
+                Polyline(*tongue_pts)
             make_face()
         extrude(amount=LENGTH / 2.0, both=True)
     return part
 
 
 if __name__ == "__main__":
-    out_dir = Path(__file__).parent / "builds"
+    out_dir = Path(__file__).resolve().parent.parent / "builds"
     out_dir.mkdir(exist_ok=True)
     out_path = out_dir / "slider_2020_T-slot6_typeB_27x50.stl"
 

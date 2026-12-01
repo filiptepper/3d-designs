@@ -28,8 +28,9 @@ def _plexi_z_offset(frame_mod, mode: str) -> float:
 
 def build_assembly(mode: str | None = None):
     """Assemble the cover, magnet frame, 2mm plexiglass sheet, and magnets."""
-    cover_mod = _load_module("anagram_cover", "darkglass-anagram-cover-v2.py")
-    frame_mod = _load_module("plexi_frame", "darkglass-anagram-plexiglass-frame.py")
+    here = Path(__file__).resolve().parent
+    cover_mod = _load_module("anagram_cover", str(here / "darkglass-anagram-cover-v2.py"))
+    frame_mod = _load_module("plexi_frame", str(here / "darkglass-anagram-plexiglass-frame.py"))
 
     active_mode = mode or frame_mod.FRAME_MODE
     cover_part = cover_mod.cover.part
