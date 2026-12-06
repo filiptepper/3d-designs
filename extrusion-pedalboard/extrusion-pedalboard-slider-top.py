@@ -25,13 +25,13 @@ HEAD_H = 2.50            # 2.50 mm head height
 
 # Asymmetric plate dimensions (mm): 10mm flush side + 27mm extended side = 37mm total
 PLATE_FLUSH_W = 10.0     # flush with 2020 extrusion edge on -X side
-PLATE_EXTENDED_W = 27.0  # 17 mm overhang past 2020 extrusion edge on +X side
+PLATE_EXTENDED_W = 43.0  # 17 mm overhang past 2020 extrusion edge on +X side
 PLATE_W = PLATE_FLUSH_W + PLATE_EXTENDED_W
 PLATE_CENTER_X = (PLATE_EXTENDED_W - PLATE_FLUSH_W) / 2.0
 PLATE_T = 3.00
 PLATE_CORNER_R = 2.0     # rounded corner radius (mm)
 PLATE_EDGE_R = 0.0       # rounded plate surface edge radius (mm)
-LENGTH = 50.0            # 50.00 mm extrusion length
+LENGTH = 70.0            # 50.00 mm extrusion length
 
 
 def build_slider() -> BuildPart:
@@ -68,7 +68,7 @@ def build_slider() -> BuildPart:
 if __name__ == "__main__":
     out_dir = Path(__file__).resolve().parent.parent / "builds"
     out_dir.mkdir(exist_ok=True)
-    out_path = out_dir / "pedalboard_slider_top_37x50.stl"
+    out_path = out_dir / "extrusion-pedalboard-slider-bottom.stl"
 
     slider = build_slider()
     export_stl(slider.part, str(out_path))

@@ -27,7 +27,7 @@ PLATE_W = 27.0           # 27.00 mm wide (original: 17.00 mm)
 PLATE_T = 3.00
 PLATE_CORNER_R = 2.0     # rounded corner radius (mm)
 PLATE_EDGE_R = 0.0       # rounded plate surface edge radius (mm)
-LENGTH = 50.0            # 50.00 mm extrusion length (original: ~11.45 mm)
+LENGTH = 70.0            # 50.00 mm extrusion length (original: ~11.45 mm)
 
 
 def build_slider() -> BuildPart:
@@ -63,7 +63,7 @@ def build_slider() -> BuildPart:
 if __name__ == "__main__":
     out_dir = Path(__file__).resolve().parent.parent / "builds"
     out_dir.mkdir(exist_ok=True)
-    out_path = out_dir / "slider_2020_T-slot6_typeB_27x50.stl"
+    out_path = out_dir / "extrusion-pedalboard-slider-bottom.stl"
 
     slider = build_slider()
     export_stl(slider.part, str(out_path))
